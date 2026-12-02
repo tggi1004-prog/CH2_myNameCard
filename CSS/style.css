@@ -1,14 +1,14 @@
 body.blog {
-  --bg: #0f1020;
-  --card: rgba(255, 255, 255, 0.06);
-  --border: rgba(255, 255, 255, 0.12);
-  --text: #e8e9f3;
-  --muted: #a0a3c0;
-  --accent: #8b7cff;
-  --accent2: #4cc9f0;
-  --glow1: rgba(139, 124, 255, 0.25); /* 배경 빛 1 */
-  --glow2: rgba(76, 201, 240, 0.18); /* 배경 빛 2 */
-  --mark: #ffe66d; /* 형광펜 */
+  --bg: #1c1b1a; /* 차콜 (푸른 기 없음) */
+  --card: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #ece8e3; /* 살짝 따뜻한 흰색 */
+  --muted: #a8a29e;
+  --accent: #f0a24a; /* 단풍에서 뽑은 앰버 */
+  --accent2: #d9734a; /* 진한 주황 */
+  --glow1: transparent; /* 보라·하늘 빛 끄기 */
+  --glow2: transparent;
+  --mark: #ffd8a8;
 
   font-family:
     "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -137,11 +137,14 @@ body.blog {
 /* [변경] 관심사 4칸 그리드: 선택자를 ".blog interest-grid"(태그로 인식되어 적용 안 됨)에서
    클래스 선택자 ".interest-grid"로 수정 */
 .interest-grid {
-  list-style: none;                      /* 목록 점(•) 제거 */
-  padding: 0;                            /* ul 기본 들여쓰기 제거 */
-  display: grid;                         /* 그리드 레이아웃 사용 */
-  grid-template-columns: repeat(2, 1fr); /* [변경] 한 줄에 2칸 → 위 2개, 아래 2개 (2×2) */
-  gap: 12px;                             /* 칸 사이 간격 */
+  list-style: none; /* 목록 점(•) 제거 */
+  padding: 0; /* ul 기본 들여쓰기 제거 */
+  display: grid; /* 그리드 레이아웃 사용 */
+  grid-template-columns: repeat(
+    2,
+    1fr
+  ); /* [변경] 한 줄에 2칸 → 위 2개, 아래 2개 (2×2) */
+  gap: 12px; /* 칸 사이 간격 */
 }
 
 /* [변경] 각 칸(li) 카드 스타일 - 선택자 동일하게 수정 */
