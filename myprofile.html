@@ -7,24 +7,8 @@
     <title>KANT 3기 멤버카드</title>
     <link rel="stylesheet" href="CSS\style.css">
     <style>
-        .page {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr 360px;
-            grid-template-rows: auto 1fr auto;
-            grid-template-areas:
-                "header header header"
-                "left main aside"
-                "footer footer footer";
-            min-height: 100vh;
-            gap: 10px;
-        }
-
         .p-header {
             grid-area: header;
-        }
-
-        .p-nav {
-            grid-area: nav;
         }
 
         .p-left {
@@ -35,6 +19,20 @@
             grid-area: main;
         }
 
+        .page {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 360px;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "header header header"
+                "left main aside"
+                "footer footer footer";
+            padding: 10px;
+            border: 1px solid #ccc;
+            min-height: 100vh;
+            gap: 10px;
+        }
+
         .p-aside {
             grid-area: aside;
         }
@@ -43,13 +41,11 @@
             grid-area: footer;
         }
 
-        /* [추가] aside(동기에게 한마디): 위쪽에 붙이고, 스크롤 시 따라오게(sticky) 설정 */
         .p-aside {
             align-self: start;
             top: 10px;
         }
 
-        /* [추가] 프로필 사진과 기본정보를 가로로 나란히 배치 (좁은 화면에서는 줄바꿈) */
         .profile-top {
             display: flex;
             gap: 24px;
@@ -60,13 +56,6 @@
         .profile-top img {
             border-radius: 12px;
         }
-
-        .page>* {
-            padding: 10px;
-            /* 내부 여백 */
-            border: 1px solid #ccc;
-            /* 테두리 */
-        }
     </style>
 </head>
 
@@ -76,7 +65,6 @@
 
 <body class="blog">
     <div class="page">
-        <!-- [변경] grid 항목을 어지럽히던 <br>, <hr> 삭제 / 헤더 밖에 있던 소개 문구 <p>를 header 안으로 이동 -->
         <header class="p-header">
             <p>프론트엔드에서 백엔드로 영역을 넓히는 개발자</p>
             <nav class="p-nav">
@@ -93,12 +81,10 @@
         <div class="p-left">
             <section id="profile">
                 <h1>기본정보</h1>
-                <!-- [변경] main 시작: 프로필 사진(<figure>) + 기본정보를 .profile-top으로 묶어 나란히 배치
-                     (기존 <p><img> + <h2> 캡션 → <figure>/<figcaption>, alt도 "지태근 프로필 사진"으로 수정) -->
                 <div class="profile-top">
                     <figure>
                         <img src="images\JI.png" alt="프로필 사진" width="300">
-                        <figcaption>프로필 사진</figcaption> -->
+                        <figcaption>프로필 사진</figcaption>
                     </figure>
                     <p>
                         <b>이름 :</b> Ji TAE GEUN <br />
@@ -138,7 +124,6 @@
         <main class="p-main">
             <section id="interests">
                 <h1>관심사</h1>
-                <!-- [변경] ul에 class="interest-grid" 추가 → style.css의 4칸 그리드 적용 -->
                 <ul class="interest-grid">
                     <li>claude 사용</li>
                 </ul>
@@ -156,7 +141,6 @@
 
 
         </main>
-        <!-- [변경] "동기에게 한마디"(방명록)를 main 안에서 꺼내 <aside>로 이동 -->
         <aside class="p-aside">
             <section id="message">
                 <h2>동기에게 한마디</h2>
@@ -181,7 +165,6 @@
                         </p>
                         <p>
                             <label for="cheer-mesage">응원 메시지</label><br />
-                            <!-- <textarea> 여러 줄 입력창 (rows 줄 수, colss 글자 폭) -->
                             <textarea id="cheer-message" name="cheerMessage" rows="5" cols="40" maxlength="200"
                                 placeholder="함께 열심히 해봐요!"></textarea>
                         </p>
@@ -195,7 +178,6 @@
                         </p>
                     </form>
                 </fieldset>
-                <!-- [변경] contact 섹션의 class="p-aside" 제거 (aside는 아래 <aside> 태그가 담당) -->
             </section>
             <section id="contact">
                 <h1>연락처</h1>
@@ -207,7 +189,6 @@
                 </p>
             </section>
         </aside>
-        <!-- [변경] footer 앞의 <hr> 삭제 (grid 항목으로 잡혀 레이아웃을 방해하므로) -->
         <footer class="p-footer">
             <p>&copy; 2026 JI. 작성일: 2026-11-30 </p>
         </footer>
