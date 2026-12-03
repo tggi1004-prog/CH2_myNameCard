@@ -195,3 +195,30 @@ function forEachMember(list, action) {
     action(member);
   }
 }
+// 5. forEachmember(members, (m) => { 형태로 호출
+const names = [];
+const fees = [];
+
+forEachMember(members, (m) => {
+  names.push(m.name);
+
+  const fee = calcFee(m.ageText, m.day, m.isMember, m.hasCoupon);
+  if (fee === null) {
+    console.log(`${m.name}: 나이를 확인해 주세요`);
+    return;
+  }
+  fees.push(fee);
+  console.log(`${m.name}: ${fee}원`);
+});
+
+const totalFee = fees.reduce((sum, f) => sum + f, 0);
+const avgFee = Math.round(totalFee / fees.length);
+
+console.log(
+  `계산 완료 ${fees.length}명 · 합계 ${totalFee.toLocaleString("ko-KR")}원 · 평균 ${avgFee.toLocaleString("ko-KR")}원`,
+);
+
+console.log(
+  `박건강 등록 여부: ${names.includes("박건강")} / 최하늘 위치: ${names.indexOf("최하늘")} / 강하늘 위치: ${names.indexOf("강하늘")}`,
+);
+console.log(`기존 수강생: ${names.slice(1, 5).join(",")}`);
